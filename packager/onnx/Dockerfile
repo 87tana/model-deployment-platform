@@ -4,7 +4,7 @@ WORKDIR /app
 
 RUN pip install mlflow==2.13.0 onnx==1.16.0 onnxruntime==1.18.0 fastapi==0.111.0 uvicorn==0.30.0 numpy==1.26.4
 
-COPY serve.py .
+COPY packager/onnx/serve.py .
 
 ENV MODEL_URI=""
 ENV MODEL_NAME=""

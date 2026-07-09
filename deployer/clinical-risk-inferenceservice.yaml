@@ -1,0 +1,30 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: clinical-risk
+  namespace: default
+spec:
+  predictor:
+    containers:
+      - name: kserve-container
+        image: dev.local/sklearn-server:v2
+        imagePullPolicy: Never
+        env:
+          - name: MODEL_URI
+            value: "models:/clinical-risk-model/1"
+          - name: MODEL_NAME
+            value: "clinical-risk"
+          - name: MODEL_VERSION
+            value: "1"
+        ports:
+          - containerPort: 8080
+            protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
